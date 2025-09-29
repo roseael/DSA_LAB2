@@ -26,3 +26,45 @@ bool insertUser(User*& head, const string& username, const string& password, con
     return true;
 }
 
+// * Prototype: User* findUser(User* head, const string& username);
+
+bool authorize(User* head, const string& username, const string& action) {
+
+    // Find the user
+    User* user = findUser(head, username);
+
+    // If the user doesn't exist, return false.
+    if (user == nullptr) {
+        return false;
+    }
+
+    // Get the authenticated user's role
+    const string& role = user->role;
+
+    //  Check authorization based on the user's role: "admin" return true for access to eveythin
+    if (role == "admin") {
+
+        return true;
+    }
+    // "editor" allowed actions: "view", "edit", "create"
+    else if (role == "editor") {
+
+        if (action == "view" || action == "edit" || action == "create") {
+            return true;
+        }
+        // Deny all other actions for editors
+        return false;
+    }
+    // "viewer" allowed actions: "view" only
+    else if (role == "viewer") {
+
+        if (action == "view") {
+            return true;
+        }
+        // Deny all other actions for viewers
+        return false;
+    }
+
+    // Any unknown/invalid role will be denied access (false).
+    return false;
+}
