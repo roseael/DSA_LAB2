@@ -4,14 +4,14 @@ using namespace std;
 struct User {
     string username;
     string password;
-    string role; // Authorization role:"admin", "editor", "viewer"
+    vector<string> permissions; // Authorization role:"admin", "editor", "viewer"; changed to vector for fine-grained control
     User* next;
 
-    User(const string& u, const string& p, const string& r = "viewer")
+    User(const string& u, const string& p, const vector<string>& prms = {"viewer"})
     {
         username = u;
         password = p;
-        role = r;
+        permissions = prms;
         next = nullptr;
     }
 };
