@@ -1,4 +1,7 @@
 #include <iostream>
+#include <string>
+#include <vector>
+#include <algorithm>
 using namespace std;
 
 struct User {
@@ -17,7 +20,7 @@ struct User {
 };
 
 bool insertUser(User*& head, const string& username, const string& password, const string& role = "viewer") {
-   
+
     // The User constructor returns the default role if none is specified to insertUser.
     User* newUser = new User(username, password, role);
     newUser->next = head;
@@ -38,8 +41,25 @@ bool authorize(User* head, const string& username, const string& action) {
         return false;
     }
 
-    // Get the authenticated user's role
-    const string& role = user->role;
+    // If the user does exist get user's role
+    const std::vector<std::string>& user_permissions = user->permissions;
+
+    if (user_permissions.empty()) {
+        return false;
+    }
+
+    // Look through vector for the requested action.
+    auto it = std::find(user_permissions.begin(), user_permissions.end(), action);
+
+    if (it != user_permissions.end()) {
+        // If the action string matches one permission, return true.
+        return true;
+    }
+
+    // If the action is not found, return false.
+    return false;
+}
+ /*   const string& role = user->role;
 
     //  Check authorization based on the user's role: "admin" return true for access to eveythin
     if (role == "admin") {
@@ -67,4 +87,6 @@ bool authorize(User* head, const string& username, const string& action) {
 
     // Any unknown/invalid role will be denied access (false).
     return false;
-}
+}*/
+
+
